@@ -32,7 +32,13 @@ namespace CalendrierAvent.Data.Data
         /// <returns>Vrai si la case a été ajoutée, faux si son jour a déjà une case</returns>
         public bool AjouterCase(Case nouvelleCase)
         {
-            throw new NotImplementedException();
+            if(_context.Cases.Any(c => c.Jour == nouvelleCase.Jour) || !nouvelleCase.est)
+            {
+                return false;
+            }
+            _context.Cases.Add(nouvelleCase);
+            _context.SaveChanges();
+            return true;
         }
 
         /// <summary>
