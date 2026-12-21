@@ -63,6 +63,7 @@ namespace CalendrierAvent.Data.Data
             }
             participant.Equipe = equipe;
             participant.EquipeId = equipe.Id;
+            _context.SaveChanges();
         }
     }
 }

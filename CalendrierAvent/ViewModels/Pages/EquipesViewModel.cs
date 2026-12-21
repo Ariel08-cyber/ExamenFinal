@@ -165,6 +165,7 @@ namespace CalendrierAvent.ViewModels.Pages
             
             Participant participant = new Participant { Prenom = ParticipantAAssigner.Prenom, Nom=ParticipantAAssigner.Nom, Equipe=null, EquipeId=null};
             _participantDataProvider.AjouterParticipant(participant);
+            ChargerDonnees();
         }
 
         /// <summary>
