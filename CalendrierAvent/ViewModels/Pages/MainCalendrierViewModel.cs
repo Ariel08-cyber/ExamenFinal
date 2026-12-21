@@ -108,7 +108,9 @@ namespace CalendrierAvent.ViewModels.Pages
             List<Case> cases = _caseDataProvider.GetCases();
             foreach (Case uneCase in cases)
             {
+                DateOnly aujourdhui = DateOnly.FromDateTime(DateTime.Now);
                 CaseCalendrierViewModel caseVM = new CaseCalendrierViewModel(uneCase);
+                caseVM.EstDebloquee = caseVM.Jour <= aujourdhui.Day;
                 Cases.Add(caseVM);
             }
 

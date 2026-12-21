@@ -21,16 +21,13 @@ namespace CalendrierAvent.Data
         /// </summary>
         public void Seed()
         {
-            SeedEquipes();
-            SeedParticipants();
-            SeedCases();
-        }
 
-        /// <summary>
-        /// Ajoute les équipes, seulement si la table des équipes est vide
-        /// </summary>
-        private void SeedEquipes()
-        {
+
+
+            /// <summary>
+            /// Ajoute les équipes, seulement si la table des équipes est vide
+            /// </summary>
+
             // Seulement si la table est vide
             if (_context.Equipes.Any())
             {
@@ -45,13 +42,12 @@ namespace CalendrierAvent.Data
 
             _context.Equipes.AddRange(equipes);
             _context.SaveChanges();
-        }
 
-        /// <summary>
-        /// Ajoute les participants et les lie à leur équipe, seulement si la table des participants est vide
-        /// </summary>
-        private void SeedParticipants()
-        {
+
+            /// <summary>
+            /// Ajoute les participants et les lie à leur équipe, seulement si la table des participants est vide
+            /// </summary>
+
             // Seulement si la table est vide
             if (_context.Participants.Any())
             {
@@ -62,15 +58,18 @@ namespace CalendrierAvent.Data
             {
                 new Participant {Prenom = "Ariel", Nom="Acaffou"},
                 new Participant {Prenom = "Subaru", Nom="Natsuki"},
-                new Participant {Prenom = "Okabe", Nom="Rintaro", Equipe=_context.Equipes[0], EquipeId=_context.Equipes[0].Id},
+                new Participant {Prenom = "Okabe", Nom="Rintaro", Equipe=equipes[0], EquipeId=equipes[0].Id},
+                new Participant {Prenom = "Jane", Nom="Juliet", Equipe=equipes[1], EquipeId=equipes[1].Id}
             };
-        }
 
-        /// <summary>
-        /// Ajoute les cases du calendrier, seulement si la table des cases est vide
-        /// </summary>
-        private void SeedCases()
-        {
+            _context.Participants.AddRange(participants);
+            _context.SaveChanges();
+
+
+            /// <summary>
+            /// Ajoute les cases du calendrier, seulement si la table des cases est vide
+            /// </summary>
+
             // Seulement si la table est vide
             if (_context.Cases.Any())
             {
@@ -93,6 +92,7 @@ namespace CalendrierAvent.Data
 
             _context.Cases.AddRange(cases);
             _context.SaveChanges();
+
         }
     }
 }
