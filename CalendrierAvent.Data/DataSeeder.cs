@@ -37,10 +37,13 @@ namespace CalendrierAvent.Data
                 return;
             }
 
-            _context.Equipes.AddRange(
+            List<Equipe> equipes = new List<Equipe>() {
                 new Equipe { Nom = "Techniques de l'informatique" },
                 new Equipe { Nom = "Sciences de la nature" },
-                new Equipe { Nom = "Comité des fêtes" });
+                new Equipe { Nom = "Comité des fêtes" }
+            };
+
+            _context.Equipes.AddRange(equipes);
             _context.SaveChanges();
         }
 
@@ -54,6 +57,13 @@ namespace CalendrierAvent.Data
             {
                 return;
             }
+
+            List<Participant> participants = new List<Participant>()
+            {
+                new Participant {Prenom = "Ariel", Nom="Acaffou"},
+                new Participant {Prenom = "Subaru", Nom="Natsuki"},
+                new Participant {Prenom = "Okabe", Nom="Rintaro", Equipe=_context.Equipes[0], EquipeId=_context.Equipes[0].Id},
+            };
         }
 
         /// <summary>
