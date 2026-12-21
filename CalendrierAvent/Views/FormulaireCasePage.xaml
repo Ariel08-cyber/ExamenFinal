@@ -62,7 +62,15 @@
                             <NumberBox
                                 Header="Jour (1 à 24)"
                                 SpinButtonPlacementMode="Inline"
-                                Value="{x:Bind ViewModel.NouvelleCase.Jour, Mode=Twoway}" />
+                                Value="{x:Bind ViewModel.NouvelleCase.Jour, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <ItemsView
+                                AutomationProperties.Name="Erreurs de jour"
+                                Foreground="Red"
+                                ItemsSource="{x:Bind ViewModel.NouvelleCase.GetErrors('Jour'), Mode=OneWay}">
+                                <ItemsView.Resources>
+                                    <SolidColorBrush x:Key="ItemContainerPointerOverBackground" Color="Transparent" />
+                                </ItemsView.Resources>
+                            </ItemsView>
                         </StackPanel>
 
                         <StackPanel>
@@ -70,7 +78,15 @@
                                 Header="Titre"
                                 MaxLength="50"
                                 PlaceholderText="Ex. : Biscuits au gingembre"
-                                Text="{x:Bind ViewModel.NouvelleCase.Titre, Mode=Twoway}" />
+                                Text="{x:Bind ViewModel.NouvelleCase.Titre, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <ItemsView
+                                AutomationProperties.Name="Erreurs de Titre"
+                                Foreground="Red"
+                                ItemsSource="{x:Bind ViewModel.NouvelleCase.GetErrors('Titre'), Mode=OneWay}">
+                                <ItemsView.Resources>
+                                    <SolidColorBrush x:Key="ItemContainerPointerOverBackground" Color="Transparent" />
+                                </ItemsView.Resources>
+                            </ItemsView>
                         </StackPanel>
 
                         <TextBox

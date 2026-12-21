@@ -1,5 +1,6 @@
 ﻿using CalendrierAvent.Data.Models;
 using CalendrierAvent.Data.Models.EnumPersonnalises;
+using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace CalendrierAvent.ViewModels
@@ -15,11 +16,17 @@ namespace CalendrierAvent.ViewModels
         public CaseViewModel(Case uneCase)
         {
             _case = uneCase;
+
+            _errors.Add(nameof(Titre), new ObservableCollection<ValidationResult>());
+            _errors.Add(nameof(Jour), new ObservableCollection<ValidationResult>());
+
+            Validate(Titre, nameof(Titre));
+            Validate(Jour, nameof(Jour));
         }
 
         public int Id => _case.Id;
 
-        [Required]
+        [Required(ErrorMessage ="Ce champ est requis")]
         [Range(1, 24, MinimumIsExclusive = false, MaximumIsExclusive = false, ErrorMessage ="le jour doit être entre 1 et 24")]
         public int Jour
         {
@@ -34,7 +41,7 @@ namespace CalendrierAvent.ViewModels
             }
         }
 
-        [Required]
+        [Required(ErrorMessage = "Ce champ est requis")]
         [MinLength(3, ErrorMessage ="le titre doit faire au moins 3 caractères")]
         [MaxLength(50, ErrorMessage ="Le titre doit faire un maximum de 50 caractères")]
         public string Titre

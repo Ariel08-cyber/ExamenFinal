@@ -96,9 +96,9 @@
                         FontWeight="SemiBold"
                         Text="Points" />
                 </Grid>
-
+                <!----CODE FONCTIONNE PAS -->
                 <!--  TODO: Compléter le ListView pour afficher le contenu du tableau de cases  -->
-                <ListView Grid.Row="2" SelectionMode="None">
+                <!--<ListView Grid.Row="2" SelectionMode="None">
                     <ListView.ItemTemplate>
                         <DataTemplate x:DataType="viewmodels:CaseViewModel" />
                         <Grid Padding="28,12,28,0" ColumnSpacing="12">
@@ -115,7 +115,7 @@
                             <TextBlock Grid.Column="3" Text="{x:Bind Points}"></TextBlock>
                         </Grid>
                     </ListView.ItemTemplate>
-                </ListView>
+                </ListView>  -->
             </Grid>
         </Border>
     </Grid>

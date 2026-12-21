@@ -55,5 +55,14 @@ namespace CalendrierAvent.Data.Data
                 _context.SaveChanges();
             }
         }
+
+        public void AjouterParticipant(Participant participant, Equipe equipe)
+        {
+            if (equipe.Participants.Contains(participant)){
+                return;
+            }
+            participant.Equipe = equipe;
+            participant.EquipeId = equipe.Id;
+        }
     }
 }

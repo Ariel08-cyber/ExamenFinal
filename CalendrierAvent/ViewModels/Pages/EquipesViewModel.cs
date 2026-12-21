@@ -158,7 +158,13 @@ namespace CalendrierAvent.ViewModels.Pages
         /// </summary>
         public void AssignerParticipant()
         {
-            throw new NotImplementedException();
+            if (EquipeSelectionnee == null || ParticipantAAssigner == null)
+            {
+                return;
+            }
+            
+            Participant participant = new Participant { Prenom = ParticipantAAssigner.Prenom, Nom=ParticipantAAssigner.Nom, Equipe=null, EquipeId=null};
+            _participantDataProvider.AjouterParticipant(participant);
         }
 
         /// <summary>

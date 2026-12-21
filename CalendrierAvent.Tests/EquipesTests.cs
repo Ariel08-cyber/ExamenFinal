@@ -24,5 +24,27 @@ namespace CalendrierAvent.Tests
 
             return context;
         }
+        private EquipeDataProvider CreerDataProvider(CalendrierAventDbContext context)
+        {
+            return new EquipeDataProvider(context);
+        }
+
+        [Fact]
+        public void SupprimerEquipe_ParticipantReste()
+        {
+            CalendrierAventDbContext context = CreerContexte();
+            EquipeDataProvider data = CreerDataProvider(CreerContexte());
+            Participant participant = new Participant { Prenom = "Jane", Nom = "Juliet" };
+            Equipe equipe = new Equipe { Nom = "Equipe test", Participants = [participant] };
+
+            data.SupprimerEquipe(equipe.Id);
+            context.SaveChanges();
+
+            Assert.Null(context.Equipes.Find(equipe));
+            Assert.NotNull(context.Participants.Find(participant));
+
+            context.Database.CloseConnection();
+            context.Dispose();
+        }
     }
 }

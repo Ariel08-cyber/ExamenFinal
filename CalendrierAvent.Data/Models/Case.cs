@@ -17,17 +17,8 @@ namespace CalendrierAvent.Data.Models
 
         public int Points { get; set; }
 
-        public Case(int id, int jour, string titre, string description, TypeSurprise type, int points)
-        {
-            Id = id;
-            Jour = jour;
-            Titre = titre;
-            Description = description;
-            Type = type;
-            Points = points;
-        }
-
 
         // TODO: Question 7 : relation N:M avec Participant
+        public List<Participant> Ouvreurs { get; set; }
     }
 }
